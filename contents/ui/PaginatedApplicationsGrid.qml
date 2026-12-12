@@ -17,8 +17,8 @@ Item {
 
     property int pageCount
     readonly property int currentIndex: appsSwipeview.currentIndex
-    readonly property int numberOfColumns: Math.floor(parent.width / applicationButtonWidth)
-    readonly property int numberOfRows: Math.floor(parent.height / applicationButtonHeight)
+    readonly property int numberOfColumns: appsGridLoader.columns
+    readonly property int numberOfRows: root.gridRows
 
     id: itemGrid
 
@@ -145,9 +145,33 @@ Item {
             ItemGridView {
 
                 id: appsGridPage
+
+                // Filling every page at once would keep the menu from showing up for seconds. The current page is
+                // filled right away, the ones next to it a moment later, and the others when they get close.
+                property var pageModel: null
+                property bool filled: false
+                readonly property int distance: Math.abs(index - appsSwipeview.currentIndex)
+                model: filled ? pageModel : null
+
+                function show(newModel) {
+                    filled = distance === 0
+                    pageModel = newModel
+                }
+
+                onDistanceChanged: if (distance === 0) filled = true
+
+                Timer {
+                    interval: 300
+                    running: root.visible && !appsGridPage.filled && appsGridPage.distance === 1
+                    onTriggered: appsGridPage.filled = true
+                }
+
                 dragEnabled: root.currentCategory === -1 && !root.searching // favorites can be reordered
-                cellWidth:  applicationButtonWidth
-                cellHeight: applicationButtonHeight
+                tileWidth: root.tileWidth
+                tileHeight: root.tileHeight
+                iconSize: root.applicationIconSize
+                cellWidth: appsGridLoader.columnWidth
+                cellHeight: root.rowHeight
 
                 Rectangle {
                     z: -1 // draw this element under the ItemGridView
@@ -194,17 +218,17 @@ Item {
                         //console.log("ntro",index) // counting how many times this processor-heavy function is called. (For lower-end devices optimization purposes)
                         if (myCategoryIndex == allAppsIndex)  // we are either going to show favorites or all apps
                             if (isFavorite)
-                                appsGridPage.model = rootModel.modelForRow(myCategoryIndex).modelForRow(0)
+                                appsGridPage.show(rootModel.modelForRow(myCategoryIndex).modelForRow(0))
                             else
-                                appsGridPage.model = rootModel.modelForRow(myCategoryIndex).modelForRow(index + 1)// shift first "All applications" index to account for the "Favorites" category
+                                appsGridPage.show(rootModel.modelForRow(myCategoryIndex).modelForRow(index + 1)) // shift first "All applications" index to account for the "Favorites" category
                         else if (myCategoryIndex <= allAppsIndex) // show either recent docs or recent apps
-                            appsGridPage.model = rootModel.modelForRow(myCategoryIndex)
+                            appsGridPage.show(rootModel.modelForRow(myCategoryIndex))
                         else // show a generic category
-                            appsGridPage.model = rootModel.modelForRow(myCategoryIndex).modelForRow(index)
+                            appsGridPage.show(rootModel.modelForRow(myCategoryIndex).modelForRow(index))
                     }
 
                     function onChangeToSearchModel() {
-                        appsGridPage.model = runnerModel.modelForRow(0)
+                        appsGridPage.show(runnerModel.modelForRow(0))
                     }
 
                     function onTryActivateItemAt(row,column) { // highlight item at coordinates (row, column) in the visible grid

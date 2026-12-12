@@ -2,7 +2,7 @@
     "KPackageStructure": "Plasma/Applet",
     "KPlugin": {
         "Authors": [
-            { "Name": "techonerd" },
+            { "Name": "techonerd", "Email": "techonerd1.0@gmail.com" },
             { "Name": "Héctor Iglesias (heqro), original author", "Website": "https://github.com/heqro/stupid-simple-launcher" }
         ],
         "Category": "Application Launchers",

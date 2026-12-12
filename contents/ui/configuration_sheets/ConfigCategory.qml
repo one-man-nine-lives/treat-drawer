@@ -3,8 +3,6 @@ import QtQuick.Controls
 import QtQuick.Layouts
 import org.kde.kcmutils as KCM
 import org.kde.kirigami as Kirigami
-import org.kde.plasma.plasmoid
-import ".."
 
 KCM.SimpleKCM {
     id: configCategory
@@ -22,9 +20,8 @@ KCM.SimpleKCM {
     property alias cfg_customizeCategoriesFontSize: customizeCategoriesFontSizeCheckbox.checked
     property alias cfg_categoriesFontSize: categoriesFontSizeSpinbox.value
 
-    property alias cfg_customizeCategoriesButtonSize: customizeCategoriesSize.checked
-    property alias cfg_categoriesButtonHeight: myCategoryTemplate.height
-    property alias cfg_categoriesButtonWidth: myCategoryTemplate.width
+    property alias cfg_categoriesCollapsed: categoriesCollapsed.checked
+    property alias cfg_categoriesButtonWidth: categoriesWidth.value
 
     property alias cfg_showFavoritesCategory: showFavoritesCategory.checked
     property alias cfg_showRecentFilesCategory: showRecentFilesCategory.checked
@@ -40,6 +37,12 @@ KCM.SimpleKCM {
         Kirigami.Heading {
             text: i18n("Appearance")
             visible: showCategories.checked
+        }
+
+        CheckBox {
+            id: categoriesCollapsed
+            visible: showCategories.checked
+            text: i18n("Collapse the sidebar to its icons")
         }
 
         CheckBox {
@@ -88,105 +91,21 @@ KCM.SimpleKCM {
             }
         }
 
-        CheckBox {
-            id: customizeCategoriesSize
-            text: i18n("Customize categories' size")
+        Row {
             visible: showCategories.checked
-        }
+            spacing: Kirigami.Units.smallSpacing * 2
 
-        Item { // artificial spacer
-            implicitHeight: Kirigami.Units.smallSpacing * 2
-        }
-
-        Item { // the template is resized freely by its handles, so keep it out of the layout
-            implicitWidth: myCategoryTemplate.width
-            implicitHeight: myCategoryTemplate.height
-            visible: showCategories.checked && customizeCategoriesSize.checked
-
-            CategoryButton {
-                id: myCategoryTemplate
-                readonly property int rulersSize: Kirigami.Units.iconSizes.small
-
-                categoryName: "I am a category. Customize my size"
-
-                customizeCategoriesFontSize: customizeCategoriesFontSizeCheckbox.checked
-                categoriesFontSize: categoriesFontSizeSpinbox.value
-
-                buttonHeight: Plasmoid.configuration.categoriesButtonHeight
-                buttonWidth: Plasmoid.configuration.categoriesButtonWidth
-                visible: showCategories.checked && customizeCategoriesSize.checked
-
-                showCategoriesIcon: categoriesShowIconCheckbox.checked
-                showCategoriesText: categoriesShowTextCheckbox.checked
-                showCategoriesIconAndText: categoriesShowTextAndIconCheckbox.checked
-                showCategoriesOnTheRight: categoriesOnTheRight.checked
-
-                showCategoriesTooltip: categoriesTooltip.checked
-
-                Rectangle {
-                    width: parent.rulersSize
-                    height: parent.rulersSize
-                    radius: parent.rulersSize
-                    color: Kirigami.Theme.highlightColor
-                    anchors.horizontalCenter: parent.right
-                    anchors.verticalCenter: parent.verticalCenter
-
-                    MouseArea {
-                        readonly property int minimumWidth: Kirigami.Units.iconSizes.huge
-                        anchors.fill: parent
-                        drag { target: parent; axis: Drag.XAxis }
-                        onMouseXChanged: {
-                            if (drag.active && validWidthRequested(mouseX)) {
-                                myCategoryTemplate.width = myCategoryTemplate.width + mouseX
-                            }
-                        }
-
-                        function validWidthRequested(variation) {
-                            return myCategoryTemplate.width + variation >= minimumWidth
-                        }
-                    }
-                }
-
-                Rectangle {
-                    width:  parent.rulersSize
-                    height: parent.rulersSize
-                    radius: parent.rulersSize
-                    color: Kirigami.Theme.highlightColor
-                    anchors.horizontalCenter: parent.horizontalCenter
-                    anchors.verticalCenter: parent.bottom
-
-                    MouseArea {
-                        readonly property int minimumHeight: Kirigami.Units.iconSizes.smallMedium
-                        anchors.fill: parent
-                        drag { target: parent; axis: Drag.YAxis }
-                        onMouseYChanged: {
-                            if (drag.active && validHeightRequested(mouseY)) {
-                                myCategoryTemplate.height = myCategoryTemplate.height + mouseY
-                            }
-                        }
-
-                        function validHeightRequested(variation) {
-                            return myCategoryTemplate.height + variation >= minimumHeight
-                        }
-                    }
-                }
-
-                Rectangle {
-                    anchors.fill: parent
-                    color: "transparent"
-                    radius: Kirigami.Units.smallSpacing
-                    border.color: Kirigami.Theme.highlightColor
-                    border.width: Math.floor(Kirigami.Units.smallSpacing / 2)
-                }
-
-                Component.onCompleted: {
-                    setSourceIcon("emblem-favorite")
-                }
+            Label {
+                anchors.verticalCenter: parent.verticalCenter
+                text: i18n("Width of the sidebar when it is not collapsed")
             }
-        }
 
-        Item { // artificial spacer
-            implicitHeight: Kirigami.Units.smallSpacing * 2
+            SpinBox {
+                id: categoriesWidth
+                from: 100
+                to: 600
+                stepSize: 10
+            }
         }
 
         Kirigami.Heading {
@@ -197,7 +116,7 @@ KCM.SimpleKCM {
         CheckBox {
             visible: showCategories.checked
             id: categoriesTooltip
-            text: i18n("Show tooltip on hover")
+            text: i18n("Show the full name on hover when it is cut off")
         }
 
         Kirigami.Heading {

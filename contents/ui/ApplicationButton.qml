@@ -16,13 +16,17 @@ Column {
 
     property bool showLabel
 
-    bottomPadding: Kirigami.Units.largeSpacing
-    topPadding: Kirigami.Units.largeSpacing
+    property int iconSize: 0 // 0: as big as the button allows
+
+    bottomPadding: iconSize > 0 ? 2 * Kirigami.Units.smallSpacing : Kirigami.Units.largeSpacing
+    topPadding: bottomPadding
+    spacing: iconSize > 0 ? Kirigami.Units.smallSpacing : 0
 
     Kirigami.Icon {
         id: icon
         source: applicationIcon
-        height: parent.height - parent.topPadding - parent.bottomPadding - labelLoader.height * labelLoader.active
+        height: iconSize > 0 ? iconSize : parent.height - parent.topPadding - parent.bottomPadding - labelLoader.height * labelLoader.active
+        roundToIconSize: iconSize === 0
         width: height
         anchors.horizontalCenter: parent.horizontalCenter
     }
@@ -44,10 +48,7 @@ Column {
                 id: label
                 visible: showLabel
 
-                anchors.centerIn: parent
-                anchors.leftMargin:     Kirigami.Units.smallSpacing/2
-                anchors.rightMargin:    Kirigami.Units.smallSpacing/2
-                anchors.bottomMargin:   Kirigami.Units.smallSpacing/3
+                anchors.top: parent.top // one and two line names start at the same height
                 width: parent.width
 
                 horizontalAlignment: Text.AlignHCenter
@@ -57,7 +58,7 @@ Column {
                 maximumLineCount: maximumLineCountForName
 
                 text: applicationName ?? ""
-                padding: Kirigami.Units.smallSpacing * 2
+                padding: 0
 
                 background: Rectangle {
                     z: -1

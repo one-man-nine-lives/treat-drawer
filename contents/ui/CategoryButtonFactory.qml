@@ -46,23 +46,23 @@ Item {
                 }),
             buttonHeight: Qt.binding(
                 function() {
-                    return Plasmoid.configuration.categoriesButtonHeight
+                    return root.categoryRowHeight
                 }),
             buttonWidth: Qt.binding(
                 function() {
-                    return Plasmoid.configuration.categoriesButtonWidth
+                    return categoriesSidebarWidth
                 }),
             showCategoriesIcon: Qt.binding(
                 function() {
-                    return Plasmoid.configuration.categoriesIcon
+                    return categoriesCollapsed || Plasmoid.configuration.categoriesIcon
                 }),
             showCategoriesIconAndText: Qt.binding(
                 function() {
-                    return Plasmoid.configuration.categoriesIconAndText
+                    return !categoriesCollapsed && Plasmoid.configuration.categoriesIconAndText
                 }),
             showCategoriesText: Qt.binding(
                 function() {
-                    return Plasmoid.configuration.categoriesText
+                    return !categoriesCollapsed && Plasmoid.configuration.categoriesText
                 }),
             showCategoriesOnTheRight: Qt.binding(
                 function() {
@@ -72,6 +72,11 @@ Item {
                 function() {
                     return Plasmoid.configuration.showCategoriesTooltip
                 }),
+            iconSize: Qt.binding(
+                function() {
+                    return root.categoryIconSize
+                }),
+            iconMargin: root.categoryIconMargin,
             categoriesListCurrentIndex: Qt.binding(
                 function() {
                     return categoriesList.currentIndex

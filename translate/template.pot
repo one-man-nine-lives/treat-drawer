@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: treatdrawer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 15:57+0530\n"
+"POT-Creation-Date: 2026-12-12 18:03+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -65,16 +65,28 @@ msgstr ""
 msgid "Hidden apps"
 msgstr ""
 
-#: contents/ui/CategoriesList.qml:64
-#: contents/ui/configuration_sheets/ConfigGeneral.qml:164
+#: contents/ui/CategoriesList.qml:89
+#: contents/ui/configuration_sheets/ConfigGeneral.qml:149
 msgid "Favorites"
 msgstr ""
 
-#: contents/ui/configuration_sheets/ConfigApplication.qml:115
-msgid "Number of lines in labels"
+#: contents/ui/configuration_sheets/ConfigApplication.qml:19
+msgid "Rows of applications:"
 msgstr ""
 
-#: contents/ui/configuration_sheets/ConfigApplication.qml:128
+#: contents/ui/configuration_sheets/ConfigApplication.qml:30
+msgid "The sidebar shows %1 categories next to them. Icons are sized to fit."
+msgstr ""
+
+#: contents/ui/configuration_sheets/ConfigApplication.qml:35
+msgid "Space between columns:"
+msgstr ""
+
+#: contents/ui/configuration_sheets/ConfigApplication.qml:43
+msgid "Number of lines in labels:"
+msgstr ""
+
+#: contents/ui/configuration_sheets/ConfigApplication.qml:50
 msgid "Show tooltips when hovering on an application"
 msgstr ""
 
@@ -119,113 +131,113 @@ msgstr ""
 msgid "Blur"
 msgstr ""
 
-#: contents/ui/configuration_sheets/ConfigCategory.qml:37
+#: contents/ui/configuration_sheets/ConfigCategory.qml:34
 msgid "Show the categories sidebar"
 msgstr ""
 
-#: contents/ui/configuration_sheets/ConfigCategory.qml:41
+#: contents/ui/configuration_sheets/ConfigCategory.qml:38
 msgid "Appearance"
 msgstr ""
 
-#: contents/ui/configuration_sheets/ConfigCategory.qml:48
+#: contents/ui/configuration_sheets/ConfigCategory.qml:45
+msgid "Collapse the sidebar to its icons"
+msgstr ""
+
+#: contents/ui/configuration_sheets/ConfigCategory.qml:51
 msgid "Show the categories sidebar at the right side of the menu"
 msgstr ""
 
-#: contents/ui/configuration_sheets/ConfigCategory.qml:58
+#: contents/ui/configuration_sheets/ConfigCategory.qml:61
 msgid "Show categories' names only"
 msgstr ""
 
-#: contents/ui/configuration_sheets/ConfigCategory.qml:63
+#: contents/ui/configuration_sheets/ConfigCategory.qml:66
 msgid "Show categories' icons only"
 msgstr ""
 
-#: contents/ui/configuration_sheets/ConfigCategory.qml:68
+#: contents/ui/configuration_sheets/ConfigCategory.qml:71
 msgid "Show categories' icons and names"
 msgstr ""
 
-#: contents/ui/configuration_sheets/ConfigCategory.qml:79
+#: contents/ui/configuration_sheets/ConfigCategory.qml:82
 msgid "Customize categories' font size"
 msgstr ""
 
-#: contents/ui/configuration_sheets/ConfigCategory.qml:93
-msgid "Customize categories' size"
+#: contents/ui/configuration_sheets/ConfigCategory.qml:100
+msgid "Width of the sidebar when it is not collapsed"
 msgstr ""
 
-#: contents/ui/configuration_sheets/ConfigCategory.qml:193
-#: contents/ui/configuration_sheets/ConfigGeneral.qml:137
+#: contents/ui/configuration_sheets/ConfigCategory.qml:112
+#: contents/ui/configuration_sheets/ConfigGeneral.qml:122
 #: contents/ui/configuration_sheets/ConfigSessionControl.qml:18
 msgid "Behavior"
 msgstr ""
 
-#: contents/ui/configuration_sheets/ConfigCategory.qml:200
-msgid "Show tooltip on hover"
+#: contents/ui/configuration_sheets/ConfigCategory.qml:119
+msgid "Show the full name on hover when it is cut off"
 msgstr ""
 
-#: contents/ui/configuration_sheets/ConfigCategory.qml:204
+#: contents/ui/configuration_sheets/ConfigCategory.qml:123
 msgid "Extra categories"
 msgstr ""
 
-#: contents/ui/configuration_sheets/ConfigCategory.qml:213
+#: contents/ui/configuration_sheets/ConfigCategory.qml:132
 msgid "Show Favorites"
 msgstr ""
 
-#: contents/ui/configuration_sheets/ConfigCategory.qml:218
+#: contents/ui/configuration_sheets/ConfigCategory.qml:137
 msgid "Show Recent Files"
 msgstr ""
 
-#: contents/ui/configuration_sheets/ConfigCategory.qml:223
+#: contents/ui/configuration_sheets/ConfigCategory.qml:142
 msgid "Show Recent Applications"
 msgstr ""
 
-#: contents/ui/configuration_sheets/ConfigGeneral.qml:51
+#: contents/ui/configuration_sheets/ConfigGeneral.qml:49
 msgid "Icons"
 msgstr ""
 
-#: contents/ui/configuration_sheets/ConfigGeneral.qml:58
+#: contents/ui/configuration_sheets/ConfigGeneral.qml:56
 msgid "Icon:"
 msgstr ""
 
-#: contents/ui/configuration_sheets/ConfigGeneral.qml:73
+#: contents/ui/configuration_sheets/ConfigGeneral.qml:71
 msgid "Show favorite applications"
 msgstr ""
 
-#: contents/ui/configuration_sheets/ConfigGeneral.qml:81
+#: contents/ui/configuration_sheets/ConfigGeneral.qml:79
 msgid "Size of favorite icons"
 msgstr ""
 
-#: contents/ui/configuration_sheets/ConfigGeneral.qml:96
-msgid "Write a greeting text"
-msgstr ""
-
-#: contents/ui/configuration_sheets/ConfigGeneral.qml:108
+#: contents/ui/configuration_sheets/ConfigGeneral.qml:93
 msgid "Paginate the applications grid"
 msgstr ""
 
-#: contents/ui/configuration_sheets/ConfigGeneral.qml:117
+#: contents/ui/configuration_sheets/ConfigGeneral.qml:102
 msgid "Select the menu's opacity"
 msgstr ""
 
-#: contents/ui/configuration_sheets/ConfigGeneral.qml:147
+#: contents/ui/configuration_sheets/ConfigGeneral.qml:132
 msgid "Hide the menu by clicking in an empty region"
 msgstr ""
 
-#: contents/ui/configuration_sheets/ConfigGeneral.qml:152
+#: contents/ui/configuration_sheets/ConfigGeneral.qml:137
 msgid "Startup"
 msgstr ""
 
-#: contents/ui/configuration_sheets/ConfigGeneral.qml:160
+#: contents/ui/configuration_sheets/ConfigGeneral.qml:145
 msgid "Start the menu on:"
 msgstr ""
 
-#: contents/ui/configuration_sheets/ConfigGeneral.qml:164
+#: contents/ui/configuration_sheets/ConfigGeneral.qml:149
 msgid "All Applications"
 msgstr ""
 
-#: contents/ui/configuration_sheets/ConfigGeneral.qml:164
+#: contents/ui/configuration_sheets/ConfigGeneral.qml:149
 msgid "Recent Files"
 msgstr ""
 
-#: contents/ui/configuration_sheets/ConfigGeneral.qml:164
+#: contents/ui/configuration_sheets/ConfigGeneral.qml:149
 msgid "Recent Applications"
 msgstr ""
 
@@ -257,43 +269,64 @@ msgstr ""
 msgid "Restore"
 msgstr ""
 
-#: contents/ui/configuration_sheets/ConfigSearchBar.qml:20
+#: contents/ui/configuration_sheets/ConfigSearchBar.qml:23
 msgid "Choose a design"
 msgstr ""
 
-#: contents/ui/configuration_sheets/ConfigSearchBar.qml:31
+#: contents/ui/configuration_sheets/ConfigSearchBar.qml:34
 msgid "No design"
 msgstr ""
 
-#: contents/ui/configuration_sheets/ConfigSearchBar.qml:42
+#: contents/ui/configuration_sheets/ConfigSearchBar.qml:45
 msgid "Underlining"
 msgstr ""
 
-#: contents/ui/configuration_sheets/ConfigSearchBar.qml:53
+#: contents/ui/configuration_sheets/ConfigSearchBar.qml:56
 msgid "Fully-fledged"
 msgstr ""
 
-#: contents/ui/configuration_sheets/ConfigSearchBar.qml:63
+#: contents/ui/configuration_sheets/ConfigSearchBar.qml:66
 msgid "Material"
 msgstr ""
 
-#: contents/ui/configuration_sheets/ConfigSearchBar.qml:73
+#: contents/ui/configuration_sheets/ConfigSearchBar.qml:76
 msgid "Modern comfy"
 msgstr ""
 
-#: contents/ui/configuration_sheets/ConfigSearchBar.qml:91
-msgid "Testing ground"
+#: contents/ui/configuration_sheets/ConfigSearchBar.qml:90
+msgid "Text"
+msgstr ""
+
+#: contents/ui/configuration_sheets/ConfigSearchBar.qml:95
+msgid "Use my own text"
+msgstr ""
+
+#: contents/ui/configuration_sheets/ConfigSearchBar.qml:98
+#: contents/ui/SearchBar.qml:29
+msgid "Howdy, %1! Type to start searching…"
 msgstr ""
 
 #: contents/ui/configuration_sheets/ConfigSearchBar.qml:107
+msgid "Search bar text"
+msgstr ""
+
+#: contents/ui/configuration_sheets/ConfigSearchBar.qml:115
+msgid "{name} becomes your user name. Leave it empty to show no text."
+msgstr ""
+
+#: contents/ui/configuration_sheets/ConfigSearchBar.qml:124
+msgid "Testing ground"
+msgstr ""
+
+#: contents/ui/configuration_sheets/ConfigSearchBar.qml:140
 msgid "Restore search bar"
 msgstr ""
 
-#: contents/ui/configuration_sheets/ConfigSearchBar.qml:119
+#: contents/ui/configuration_sheets/ConfigSearchBar.qml:152
 msgid "Configure the design"
 msgstr ""
 
-#: contents/ui/configuration_sheets/ConfigSearchBar.qml:127
+#: contents/ui/configuration_sheets/ConfigSearchBar.qml:160
 msgid "Select the search bar's opacity"
 msgstr ""
 
@@ -331,13 +364,12 @@ msgstr ""
 msgid "Edit Applications…"
 msgstr ""
 
-#: contents/ui/searchbar_designs/FullyFledged.qml:51
-#: contents/ui/searchbar_designs/MaterialOutlined.qml:21
-#: contents/ui/searchbar_designs/MaterialOutlined.qml:82
-#: contents/ui/searchbar_designs/MaterialOutlined.qml:122
-#: contents/ui/searchbar_designs/Underlining.qml:44
-#: contents/ui/SearchBar.qml:33
-msgid "Howdy, %1! Type to start searching…"
+#: contents/ui/MenuRepresentation.qml:255
+msgid "Show category names"
+msgstr ""
+
+#: contents/ui/MenuRepresentation.qml:255
+msgid "Show only category icons"
 msgstr ""
 
 #: contents/ui/SessionControlBar.qml:49

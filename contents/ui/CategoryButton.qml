@@ -2,7 +2,6 @@
 import QtQuick
 import org.kde.kirigami as Kirigami
 
-import org.kde.plasma.core as PlasmaCore
 // for using the button itself
 import org.kde.plasma.components as PlasmaComponents
 
@@ -25,6 +24,8 @@ Item {
     // button size related properties
     required property int buttonHeight
     required property int buttonWidth
+    required property int iconSize
+    required property int iconMargin
 
     // design related properties
     required property bool showCategoriesIcon
@@ -54,15 +55,13 @@ Item {
 
         anchors {
             fill: parent
-            leftMargin: Kirigami.Units.largeSpacing
-            rightMargin: Kirigami.Units.largeSpacing
-            topMargin: visible && showCategoriesIcon ? Kirigami.Units.smallSpacing : 0
-            bottomMargin: visible && showCategoriesIcon ? Kirigami.Units.smallSpacing : 0
+            leftMargin: iconMargin
+            rightMargin: iconMargin
         }
 
         layoutDirection: showCategoriesOnTheRight ? Qt.RightToLeft : Qt.LeftToRight
 
-        spacing: Kirigami.Units.mediumSpacing
+        spacing: Kirigami.Units.largeSpacing
 
         // center the icon when it is alone
         leftPadding: categoryTextId.visible ? 0 : Math.max(0, (width - categoryIconId.width) / 2)
@@ -70,8 +69,9 @@ Item {
 
         Kirigami.Icon {
             id: categoryIconId
-            height: Math.floor(4 * parent.height / 5)
-            width: Math.floor(4 * parent.height / 5)
+            height: iconSize
+            width: iconSize
+            roundToIconSize: false
             visible: showCategoriesIcon || showCategoriesIconAndText
             anchors.verticalCenter: parent.verticalCenter
         }
@@ -87,15 +87,10 @@ Item {
 
             visible: showCategoriesText || showCategoriesIconAndText
             height: parent.height
-            width: parent.width - categoryIconId.width
+            width: parent.width - (categoryIconId.visible ? categoryIconId.width + parent.spacing : 0)
+            horizontalAlignment: showCategoriesOnTheRight && categoryIconId.visible ? Text.AlignRight : Text.AlignLeft
             anchors.verticalCenter: parent.verticalCenter
             fontSizeMode: Text.VerticalFit
-
-            PlasmaCore.ToolTipArea { // for showing the tooltip linked to this category's name
-                id: toolTip
-                mainText: categoryName
-                active: (categoryTextId.truncated || showCategoriesIcon) && showCategoriesTooltip
-            }
 
             // collapsing text when needed
             elide: Text.ElideRight
@@ -105,19 +100,21 @@ Item {
 
     }
 
+    PlasmaComponents.ToolTip { // the category's name, beside the list so that it never covers another category
+        id: toolTip
+        readonly property bool active: showCategoriesIcon || (categoryTextId.truncated && showCategoriesTooltip) // a lone icon always needs its name
+        x: showCategoriesOnTheRight ? -width - Kirigami.Units.smallSpacing : parent.width + Kirigami.Units.smallSpacing
+        y: (parent.height - height) / 2
+        text: categoryName
+        delay: Kirigami.Units.shortDuration
+        visible: active && mouseArea.containsMouse
+    }
+
     MouseArea { // I am using this MouseArea to recreate how a button would behave (just using Buttons didn't entirely work the way I intended.)
         id: mouseArea
         anchors.fill: parent
         hoverEnabled: true
         onClicked: changeCategoryRequested(appsGridModelKey, indexInCategoriesList)
-
-        onEntered: { // show tooltips if the user wanted to.
-            toolTip.showToolTip()
-        }
-
-        onExited: { // immediately hide tooltips if the user wanted them to be shown.
-            toolTip.hideToolTip()
-        }
     }
 
     function setSourceIcon(source) {

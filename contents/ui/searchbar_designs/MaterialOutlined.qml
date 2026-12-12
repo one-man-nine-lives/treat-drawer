@@ -3,9 +3,6 @@ import org.kde.kirigami as Kirigami
 
 import org.kde.plasma.components as PlasmaComponents
 
-// user information is called by using this
-import org.kde.coreaddons as KCoreAddons
-
 Rectangle { // (CONCEPT) Inspired on https://material.io/components/text-fields
 
     height: parentHeight
@@ -18,7 +15,7 @@ Rectangle { // (CONCEPT) Inspired on https://material.io/components/text-fields
 
     TextMetrics { // this elements allows us to read the width of the user's input text
         id: t_metrics
-        text: writeSomething ? greetingText : i18n("Howdy, %1! Type to start searching…", kuser.loginName)
+        text: greeting
         font.pointSize: Kirigami.Theme.defaultFont.pointSize * 2 // account for the arbitrary font size chosen in the parent object.
     }
 
@@ -79,7 +76,7 @@ Rectangle { // (CONCEPT) Inspired on https://material.io/components/text-fields
 
     PlasmaComponents.Label {
         id: textOnFocus
-        text: writeSomething ? greetingText : i18n("Howdy, %1! Type to start searching…", kuser.loginName)
+        text: greeting
 
         font.pointSize: isSearchBarFocused ? Kirigami.Theme.defaultFont.pointSize : Kirigami.Theme.defaultFont.pointSize * 2 // account for the arbitrary font size chosen in the parent object.
         anchors.leftMargin: upperSideMetrics.width * 0.0275
@@ -119,12 +116,8 @@ Rectangle { // (CONCEPT) Inspired on https://material.io/components/text-fields
 
     TextMetrics {
         id: upperSideMetrics
-        text: writeSomething ? greetingText : i18n("Howdy, %1! Type to start searching…", kuser.loginName)
+        text: greeting
         font.pointSize: Kirigami.Theme.defaultFont.pointSize
-    }
-
-    KCoreAddons.KUser { // this is needed for the greeting message (saying hello whatever the user name is)
-        id: kuser
     }
 
     // Send visual info to the SearchBar so as to customize it

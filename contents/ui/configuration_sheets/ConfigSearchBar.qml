@@ -9,6 +9,9 @@ import ".."
 KCM.SimpleKCM {
     id: configSidebar
 
+    property alias cfg_writeSomething: customGreeting.checked
+    property alias cfg_greetingText: greetingField.text
+
     property alias cfg_configureOpacity: opacitySetter.checked
     property alias cfg_searchBarOpacity: alphaValue.value
 
@@ -82,6 +85,36 @@ KCM.SimpleKCM {
         }
 
 
+        Kirigami.Heading {
+            Layout.topMargin: Kirigami.Units.largeSpacing
+            text: i18n("Text")
+        }
+
+        CheckBox {
+            id: customGreeting
+            text: i18n("Use my own text")
+            onToggled: {
+                if (checked && greetingField.text === "") // start from the standard text, ready to be trimmed
+                    greetingField.text = i18n("Howdy, %1! Type to start searching…", "{name}")
+            }
+        }
+
+        TextField {
+            id: greetingField
+            Layout.fillWidth: true
+            Layout.maximumWidth: Kirigami.Units.gridUnit * 25
+            enabled: customGreeting.checked
+            Accessible.name: i18n("Search bar text")
+        }
+
+        Label {
+            Layout.fillWidth: true
+            wrapMode: Text.WordWrap
+            font: Kirigami.Theme.smallFont
+            opacity: 0.8
+            text: i18n("{name} becomes your user name. Leave it empty to show no text.")
+        }
+
         RowLayout {
             Layout.fillWidth: true
             Layout.topMargin: Kirigami.Units.largeSpacing
@@ -97,8 +130,8 @@ KCM.SimpleKCM {
 
             id: testSearchBar
             Layout.fillWidth: true
-            writeSomething:  true
-            greetingText:    "Sample greeting text"
+            writeSomething:  customGreeting.checked
+            greetingText:    greetingField.text
             searchBarDesign: designChooser.chosenDesignSheetPath
             searchBarOpacity: alphaValue.value
         }

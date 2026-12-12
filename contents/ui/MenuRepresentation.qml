@@ -23,6 +23,7 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Window
 import org.kde.kirigami as Kirigami
+import org.kde.plasma.components as PlasmaComponents
 import org.kde.plasma.plasmoid
 import org.kde.plasma.private.kicker as Kicker
 
@@ -30,17 +31,28 @@ Kicker.DashboardWindow {
 
     id: root
 
-    property int applicationButtonHeight: Plasmoid.configuration.applicationButtonHeight
-    property int applicationButtonWidth: Plasmoid.configuration.applicationButtonWidth
+    // Everything in the middle of the screen is measured in rows. A row of applications is as tall as two categories,
+    // and an application icon is twice as big as a category icon, so both lists start, end and scroll in step.
+    readonly property int gridRows: Math.max(1, Plasmoid.configuration.gridRows)
+    readonly property int categoryRowHeight: Math.floor(listsArea.listHeight / (2 * gridRows))
+    readonly property int rowHeight: 2 * categoryRowHeight
+    readonly property int labelHeight: Plasmoid.configuration.labelLines * Math.ceil(labelMetrics.height)
+    readonly property int categoryIconSize: Math.max(8, Math.floor(Math.min(rowHeight * 0.44, rowHeight - labelHeight - 5 * Kirigami.Units.smallSpacing) / 2))
+    readonly property int applicationIconSize: 2 * categoryIconSize
+
+    // an application and its highlight, centered in a cell that also holds the space around it
+    readonly property int tileWidth: Math.max(applicationIconSize * 1.4, Kirigami.Units.gridUnit * 7)
+    readonly property int tileHeight: Math.min(rowHeight, applicationIconSize + labelHeight + 5 * Kirigami.Units.smallSpacing)
+    readonly property int firstScreenCount: gridRows * appsGridLoader.columns
+    readonly property int applicationSpacing: Plasmoid.configuration.applicationSpacing
+
+    // distance from the edges of the screen to the search bar above and the session buttons below
+    readonly property int edgeMargin: Math.round(Kirigami.Units.gridUnit * 1.5)
 
     backgroundColor: "transparent"
 
     // whenever a key is pressed that is not "grabbed" by anything with focus by our application, the search field will react to it
     keyEventProxy: searchField
-
-    property int columns: Math.floor(0.8 * Math.ceil(width / applicationButtonWidth))
-
-    property int widthScreen:  columns * applicationButtonWidth
 
     // this property is exposed because it will determine the behavior of the grid - whenever we are searching, we will have only a grid dedicated to it. However, when we aren't, we may have two (if favorites support is enabled). It also determines which model we feed to the applications grid.
     property bool searching: searchField.text != ""
@@ -67,8 +79,10 @@ Kicker.DashboardWindow {
     readonly property int startCategory: [allAppsKey, -1, -2, -3][Plasmoid.configuration.startCategory] ?? allAppsKey
     property int currentCategory: allAppsKey // the category shown in the grid and highlighted in the sidebar
 
-    property bool customizeCategoriesSidebarSize: Plasmoid.configuration.customizeCategoriesButtonSize
-    property int categoriesSidebarWidth: Plasmoid.configuration.categoriesButtonWidth
+    readonly property bool categoriesCollapsed: Plasmoid.configuration.categoriesCollapsed // only the icons are shown
+    readonly property int categoryIconMargin: Math.round(Kirigami.Units.largeSpacing * 1.5) // around the icon, so that it stays in place when collapsing
+    property int categoriesSidebarWidth: categoriesCollapsed ? categoryIconSize + 2 * categoryIconMargin
+        : Math.max(Plasmoid.configuration.categoriesButtonWidth, categoryIconSize + 2 * categoryIconMargin)
 
     property var hiddenApps: Plasmoid.configuration.hiddenApplicationsName
 
@@ -150,6 +164,11 @@ Kicker.DashboardWindow {
             LayoutMirroring.enabled: Qt.application.layoutDirection == Qt.RightToLeft
             LayoutMirroring.childrenInherit: true
 
+            FontMetrics {
+                id: labelMetrics
+                font: Kirigami.Theme.defaultFont
+            }
+
             Shortcut {
                 sequences: ["Ctrl+Down", "Ctrl+PgDown"]
                 onActivated: getCategoriesList()?.stepCategory(1)
@@ -200,7 +219,7 @@ Kicker.DashboardWindow {
 
                 anchors {
                     top: parent.top
-                    topMargin:    Kirigami.Units.largeSpacing * 2
+                    topMargin: root.edgeMargin
                     horizontalCenter: parent.horizontalCenter
                 }
 
@@ -215,6 +234,37 @@ Kicker.DashboardWindow {
                         appsGridLoader.item.triggerFirstEntry()
                     }
                 }
+            }
+
+            PlasmaComponents.ToolButton { // collapses the categories to their icons, or brings their names back
+                id: collapseButton
+
+                visible: showCategories
+                width: Kirigami.Units.iconSizes.medium + 2 * Kirigami.Units.smallSpacing
+                height: width
+                z: 1
+
+                // in line with the search bar, and right above the category icons
+                anchors.verticalCenter: searchField.verticalCenter
+                x: listsArea.iconColumnCenter - width / 2
+
+                icon.name: "application-menu"
+                icon.width: Kirigami.Units.iconSizes.smallMedium
+                icon.height: Kirigami.Units.iconSizes.smallMedium
+                opacity: hovered ? 1 : 0.6
+                text: categoriesCollapsed ? i18n("Show category names") : i18n("Show only category icons")
+                display: PlasmaComponents.AbstractButton.IconOnly
+                focusPolicy: Qt.NoFocus // typing must keep going to the search bar
+
+                PlasmaComponents.ToolTip {
+                    x: showCategoriesOnTheRight ? -width - Kirigami.Units.smallSpacing : parent.width + Kirigami.Units.smallSpacing
+                    y: (parent.height - height) / 2
+                    text: collapseButton.text
+                    visible: collapseButton.hovered
+                    delay: Kirigami.Units.toolTipDelay
+                }
+
+                onClicked: Plasmoid.configuration.categoriesCollapsed = !categoriesCollapsed
             }
 
             // Wallpaper blur
@@ -236,16 +286,29 @@ Kicker.DashboardWindow {
                 }
             }
 
-            Row {
+            Item { // the applications and the categories, side by side
 
-                id: appsGridPlusCategories
-                layoutDirection: showCategories && showCategoriesOnTheRight ? Qt.RightToLeft : Qt.LeftToRight
+                id: listsArea
+
+                readonly property int scrollBarRoom: Kirigami.Units.gridUnit * 1.5
+                readonly property int sidebarSpace: showCategories ? categoriesSidebarWidth + scrollBarRoom : 0
+                readonly property bool sidebarOnTheRight: showCategoriesOnTheRight
+
+                // height left for the two lists, and what is left over after dividing it in rows
+                readonly property int listHeight: height - pageIndicatorLoader.usedHeight - favoritesLoader.usedHeight
+                readonly property int remainder: Math.max(0, listHeight - root.gridRows * root.rowHeight)
+
+                // where the category icons are, for the button above them
+                readonly property real iconColumnCenter: {
+                    const fromEdge = root.categoryIconMargin + root.categoryIconSize / 2
+                    return sidebarOnTheRight ? categoriesLoader.x + categoriesSidebarWidth - fromEdge : categoriesLoader.x + fromEdge
+                }
 
                 anchors {
                     top: searchField.bottom
                     bottom: sessionControlBarLoader.active ? sessionControlBarLoader.top : parent.bottom
-                    topMargin: Kirigami.Units.largeSpacing
-                    bottomMargin: Kirigami.Units.largeSpacing
+                    topMargin: Kirigami.Units.gridUnit
+                    bottomMargin: Kirigami.Units.gridUnit
                     right: parent.right
                     left: parent.left
                 }
@@ -254,8 +317,10 @@ Kicker.DashboardWindow {
                     id: categoriesLoader
                     active: showCategories
 
-                    height: parent.height
-                    width: active * Math.ceil(categoriesSidebarWidth + Kirigami.Units.iconSizes.medium)
+                    x: listsArea.sidebarOnTheRight ? parent.width - width : 0
+                    y: appsGridLoader.y
+                    height: appsGridLoader.height
+                    width: listsArea.sidebarSpace
 
                     sourceComponent: CategoriesList {}
                     onLoaded: item.updateCategories()
@@ -264,21 +329,27 @@ Kicker.DashboardWindow {
                 Item {
 
                     id: appsGrid
+                    x: listsArea.sidebarOnTheRight ? 0 : listsArea.sidebarSpace
                     height: parent.height
-                    width: parent.width - categoriesLoader.width
+                    width: parent.width - listsArea.sidebarSpace
 
                     Loader {
 
                         id: appsGridLoader
 
                         readonly property int allAppsIndex: root.allAppsKey
-                        readonly property int availableHeight: parent.height - pageIndicatorLoader.usedHeight - favoritesLoader.usedHeight
 
-                        height: Plasmoid.configuration.paginateGrid ? applicationButtonHeight * Math.floor(availableHeight / applicationButtonHeight) : availableHeight
-                        width: applicationButtonWidth * Math.floor((parent.width - !Plasmoid.configuration.paginateGrid * 50) / applicationButtonWidth) // 50 is a little bit higher than the usual scrollbar width. We are implicitly making room for it with this expression (when we are using the scrollable version).
+                        // as many columns as fit, sharing the whole width; the same margin on both sides keeps them centered
+                        readonly property int availableWidth: Math.max(1, parent.width - 2 * listsArea.scrollBarRoom)
+                        readonly property int columns: Math.max(1, Math.floor(availableWidth / (root.tileWidth + root.applicationSpacing)))
+                        readonly property int columnWidth: Math.floor(availableWidth / columns)
+
+                        height: root.gridRows * root.rowHeight
+                        width: columns * columnWidth
 
                         anchors {
                             top: parent.top
+                            topMargin: Math.floor(listsArea.remainder / 2)
                             horizontalCenter: parent.horizontalCenter
                         }
 
@@ -401,7 +472,7 @@ Kicker.DashboardWindow {
                 anchors {
                     horizontalCenter: parent.horizontalCenter
                     bottom: parent.bottom
-                    bottomMargin: active ? Kirigami.Units.iconSizes.smallMedium : 0
+                    bottomMargin: active ? root.edgeMargin : 0
                 }
 
                 Rectangle {

@@ -66,11 +66,15 @@ Item {
     ScrollableItemGridView { // this is actually the applications grid
 
         id: appsGrid
+        snapMode: GridView.SnapToRow
         anchors.fill: parent
         dragEnabled: root.currentCategory === -1 && !root.searching // favorites can be reordered
 
-        cellWidth:  applicationButtonWidth
-        cellHeight: applicationButtonHeight
+        tileWidth: root.tileWidth
+        tileHeight: root.tileHeight
+        iconSize: root.applicationIconSize
+        cellWidth: appsGridLoader.columnWidth
+        cellHeight: root.rowHeight
 
         onKeyNavUp: {
             currentIndex = -1;

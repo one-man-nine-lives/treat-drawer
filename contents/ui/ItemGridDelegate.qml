@@ -15,6 +15,9 @@ Item {
     height: GridView.view.cellHeight
 
     property bool showLabel: true
+    property int tileWidth: width
+    property int tileHeight: height
+    property int iconSize: 0
     property bool showToolTips: Plasmoid.configuration.tooltipsInGrid
 
     readonly property var m: model
@@ -70,7 +73,11 @@ Item {
         maximumLineCountForName: Plasmoid.configuration.labelLines
         showLabel: parent.showLabel
 
-        anchors.fill: parent
+        iconSize: item.iconSize
+
+        anchors.centerIn: parent
+        width: item.tileWidth
+        height: item.tileHeight
     }
 
     Keys.onPressed: event => {

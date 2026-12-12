@@ -156,7 +156,8 @@ PlasmoidItem {
     Kicker.RunnerModel {
         id: runnerModel
 
-        runners: ["krunner_sessions","krunner_services","krunner_systemsettings","baloosearch","calculator","krunner_dictionary","locations"]
+        runners: ["krunner_sessions","krunner_services","krunner_systemsettings","baloosearch","calculator","locations",
+            "krunner_recentdocuments","krunner_placesrunner","krunner_bookmarksrunner"]
         appletInterface: kicker
         mergeResults: true
     }

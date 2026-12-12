@@ -1,6 +1,8 @@
-<img src="previews/logo.png" width="128" alt="A white cat peeking out of an open drawer">
+<p align="center">
+  <img src="previews/logo.png" width="128" alt="A white cat peeking out of an open drawer">
+</p>
 
-# Treat Drawer
+<h1 align="center">Treat Drawer</h1>
 
 A fullscreen launcher with your applications, search, favorites, categories and session buttons.
 
@@ -13,7 +15,7 @@ It is part of [One Man Nine Lives](https://github.com/one-man-nine-lives/one-man
 
 ## Install
 
-Download the `.plasmoid` file, then:
+Download the `.plasmoid` file from the [latest release](https://github.com/one-man-nine-lives/treat-drawer/releases/latest), then:
 
     kpackagetool6 -t Plasma/Applet -i treat-drawer-*.plasmoid
 

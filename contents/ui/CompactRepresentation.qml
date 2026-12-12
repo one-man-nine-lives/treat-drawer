@@ -26,14 +26,9 @@ import org.kde.plasma.plasmoid
 Item {
     id: root
 
-    readonly property bool inPanel: (Plasmoid.location == PlasmaCore.Types.TopEdge
-        || Plasmoid.location == PlasmaCore.Types.RightEdge
-        || Plasmoid.location == PlasmaCore.Types.BottomEdge
-        || Plasmoid.location == PlasmaCore.Types.LeftEdge)
     readonly property bool vertical: (Plasmoid.formFactor == PlasmaCore.Types.Vertical)
     readonly property bool useCustomButtonImage: (Plasmoid.configuration.useCustomButtonImage
         && Plasmoid.configuration.customButtonImage.length != 0)
-    readonly property int panelIconLimit: Kirigami.Units.iconSizes.large // Plasma 6 dropped units.iconSizeHints.panel (48 px)
     property QtObject dashWindow: null
 
     Plasmoid.status: dashWindow && dashWindow.visible ? PlasmaCore.Types.RequiresAttentionStatus : PlasmaCore.Types.PassiveStatus
@@ -47,20 +42,21 @@ Item {
                 var scaledHeight = Math.floor(parent.width * (buttonIcon.implicitHeight / buttonIcon.implicitWidth));
                 root.Layout.minimumHeight = scaledHeight;
                 root.Layout.maximumHeight = scaledHeight;
-                root.Layout.minimumWidth = Kirigami.Units.iconSizes.small;
-                root.Layout.maximumWidth = inPanel ? panelIconLimit : -1;
+                root.Layout.minimumWidth = -1;
+                root.Layout.maximumWidth = -1;
             } else {
                 var scaledWidth = Math.floor(parent.height * (buttonIcon.implicitWidth / buttonIcon.implicitHeight));
                 root.Layout.minimumWidth = scaledWidth;
                 root.Layout.maximumWidth = scaledWidth;
-                root.Layout.minimumHeight = Kirigami.Units.iconSizes.small;
-                root.Layout.maximumHeight = inPanel ? panelIconLimit : -1;
+                root.Layout.minimumHeight = -1;
+                root.Layout.maximumHeight = -1;
             }
         } else {
-            root.Layout.minimumWidth = Kirigami.Units.iconSizes.small;
-            root.Layout.maximumWidth = inPanel ? panelIconLimit : -1;
-            root.Layout.minimumHeight = Kirigami.Units.iconSizes.small
-            root.Layout.maximumHeight = inPanel ? panelIconLimit : -1;
+            // No hints: the panel then gives the button a square as wide as the panel is thick
+            root.Layout.minimumWidth = -1;
+            root.Layout.maximumWidth = -1;
+            root.Layout.minimumHeight = -1;
+            root.Layout.maximumHeight = -1;
         }
     }
 
@@ -96,6 +92,11 @@ Item {
         onClicked: {
             dashWindow.toggle()
         }
+    }
+
+    Loader {
+        active: root.dashWindow !== null
+        sourceComponent: IconPreloader { menu: root.dashWindow }
     }
 
     Component.onCompleted: {

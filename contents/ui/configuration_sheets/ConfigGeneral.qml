@@ -32,8 +32,6 @@ KCM.SimpleKCM {
     property alias cfg_favoritesIconSize: favoritesIconSize.value
 
     property alias cfg_favoritesInGrid: favoritesInGrid.checked
-    property alias cfg_writeSomething: writeSomething.checked
-    property alias cfg_greetingText: greetingText.text
 
     property alias cfg_opacitySet: opacitySetter.checked
     property alias cfg_alphaValue: alphaValue.value
@@ -85,19 +83,6 @@ KCM.SimpleKCM {
                 from: 24
                 to: 256
                 stepSize: 4
-            }
-        }
-
-        RowLayout {
-            Layout.fillWidth: true
-            CheckBox {
-                Layout.leftMargin: Kirigami.Units.smallSpacing
-                id: writeSomething
-                text: i18n("Write a greeting text")
-            }
-            TextField {
-                id: greetingText
-                enabled: writeSomething.checked
             }
         }
 

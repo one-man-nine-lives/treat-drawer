@@ -100,11 +100,13 @@
     <entry name="searchBarOpacity" type="Double">
         <default>0</default>
     </entry>
-    <entry name="applicationButtonHeight" type="Int">
-      <default>132</default>
+    <entry name="gridRows" type="Int">
+      <label>Rows of applications on the screen. The sidebar shows twice as many categories</label>
+      <default>5</default>
     </entry>
-    <entry name="applicationButtonWidth" type="Int">
-      <default>132</default>
+    <entry name="applicationSpacing" type="Int">
+      <label>Empty space between the columns of applications, in pixels</label>
+      <default>40</default>
     </entry>
     <entry name="labelLines" type="Int">
       <default>2</default>
@@ -128,6 +130,10 @@
     <entry name="hideCategories" type="Bool">
         <default>false</default>
     </entry>
+    <entry name="categoriesCollapsed" type="Bool">
+        <label>The sidebar is collapsed to its icons</label>
+        <default>true</default>
+    </entry>
     <entry name="showFavoritesCategory" type="Bool">
         <default>true</default>
     </entry>
@@ -142,12 +148,6 @@
     </entry>
     <entry name="showCategoriesOnTheRight" type="Bool">
         <default>true</default>
-    </entry>
-    <entry name="customizeCategoriesButtonSize" type="Bool">
-        <default>false</default>
-    </entry>
-    <entry name="categoriesButtonHeight" type="Int">
-        <default>50</default>
     </entry>
     <entry name="categoriesButtonWidth" type="Int">
         <default>240</default>

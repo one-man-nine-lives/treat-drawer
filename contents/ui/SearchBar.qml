@@ -24,13 +24,18 @@ Basic.TextField { //searchbar
     // we expose this property to be able to run much more powerful tests involving the designs the loader can load
     readonly property Loader design: designChooser
 
+    // The text shown before typing. "{name}" in a custom text becomes the user name
+    readonly property string greeting: writeSomething ? greetingText.replace(/\{name\}/g, kuser.loginName)
+        : i18n("Howdy, %1! Type to start searching…", kuser.loginName)
+
     KCoreAddons.KUser { // this is needed for the greeting message (saying hello whatever the user name is)
         id: kuser
     }
 
     font.pointSize: Kirigami.Theme.defaultFont.pointSize * 2
 
-    placeholderText: (designChooser.active && designChooser.status == Loader.Ready) ? designChooser.item.getPlaceHolderText() : (writeSomething ? greetingText : i18n("Howdy, %1! Type to start searching…", kuser.loginName))
+    // Qt hides the placeholder of centered text as soon as the field has the focus, so it is drawn here instead
+    readonly property string hint: (designChooser.active && designChooser.status == Loader.Ready) ? designChooser.item.getPlaceHolderText() : greeting
 
     horizontalAlignment: (designChooser.active && designChooser.status == Loader.Ready) ? designChooser.item.getHorizontalAlignment() : TextInput.AlignHCenter
 
@@ -38,6 +43,32 @@ Basic.TextField { //searchbar
     placeholderTextColor: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.8)
     selectionColor: Kirigami.Theme.highlightColor
     selectedTextColor: Kirigami.Theme.highlightedTextColor
+
+    Text {
+        anchors.fill: parent
+        visible: searchBar.text === "" && searchBar.preeditText === ""
+        text: searchBar.hint
+        font: searchBar.font
+        color: searchBar.placeholderTextColor
+        horizontalAlignment: searchBar.horizontalAlignment
+        verticalAlignment: Text.AlignVCenter
+    }
+
+    cursorDelegate: Rectangle { // no cursor in the middle of that text
+        id: cursor
+        width: 2
+        color: searchBar.color
+        visible: searchBar.cursorVisible && (searchBar.text !== "" || searchBar.hint === "")
+
+        SequentialAnimation on opacity {
+            running: cursor.visible
+            loops: Animation.Infinite
+            PropertyAction { value: 1 }
+            PauseAnimation { duration: 500 }
+            PropertyAction { value: 0 }
+            PauseAnimation { duration: 500 }
+        }
+    }
 
     background: Item {} // the actual background is drawn by the chosen design
 

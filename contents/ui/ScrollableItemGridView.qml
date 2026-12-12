@@ -22,6 +22,7 @@ import org.kde.kirigami as Kirigami
 
 import org.kde.plasma.plasmoid
 
+import org.kde.plasma.components as PlasmaComponents
 import org.kde.plasma.extras as PlasmaExtras
 import org.kde.draganddrop
 
@@ -40,6 +41,11 @@ FocusScope {
 
     property bool dragEnabled: false
     property bool showLabels: true
+
+    // each item and its highlight are centered in their cell
+    property int tileWidth: cellWidth
+    property int tileHeight: cellHeight
+    property int iconSize: 0 // 0: as big as the item allows
     property alias currentIndex: gridView.currentIndex
     property alias currentItem: gridView.currentItem
     property alias contentItem: gridView.contentItem
@@ -58,7 +64,7 @@ FocusScope {
     onRootVisibleChanged: {
         // This makes sure that the application tooltip is hidden when the user leaves the menu. We can determine they has left leaves because the root visibility is changed.
         if (!visible && currentIndex != -1 && currentItem) {
-            currentItem.showDelegateToolTip(false, true)
+            currentItem?.showDelegateToolTip(false, true)
         }
     }
 
@@ -166,7 +172,7 @@ FocusScope {
             onTriggered: { // show tooltip after user has hovered for half a second
                 if (mouseAreaView.containsMouse && currentIndex != -1) {
                     //console.log("500 ms have passed") // debugging
-                    currentItem.showDelegateToolTip(true, false)
+                    currentItem?.showDelegateToolTip(true, false)
                     showToolTipTimer.stop()
                 }
             }
@@ -183,7 +189,7 @@ FocusScope {
             }
         }
 
-        ScrollBar {
+        PlasmaComponents.ScrollBar {
             id: verticalBar
             active: isFlowVertical
             anchors {
@@ -193,7 +199,7 @@ FocusScope {
             }
         }
 
-        ScrollBar {
+        PlasmaComponents.ScrollBar {
             id: horizontalBar
             active: !isFlowVertical
             anchors {
@@ -259,6 +265,9 @@ FocusScope {
             boundsBehavior: Flickable.StopAtBounds
 
             delegate: ItemGridDelegate {
+                tileWidth: itemGrid.tileWidth
+                tileHeight: itemGrid.tileHeight
+                iconSize: itemGrid.iconSize
                 showLabel: showLabels
             }
 
@@ -272,7 +281,14 @@ FocusScope {
                 radius: Kirigami.Units.smallSpacing
             }
 
-            highlight: PlasmaExtras.Highlight {}
+            highlight: Item {
+                PlasmaExtras.Highlight {
+                    hovered: true
+                    anchors.centerIn: parent
+                    width: itemGrid.tileWidth
+                    height: itemGrid.tileHeight
+                }
+            }
             highlightFollowsCurrentItem: true
             highlightMoveDuration: 0
 
@@ -354,6 +370,12 @@ FocusScope {
 
         }
 
+        RowScroller {
+            id: rowScroller
+            view: gridView
+            step: gridView.cellHeight
+        }
+
         MouseArea {
             id: mouseAreaView
 
@@ -384,7 +406,7 @@ FocusScope {
                 lastY = y;
 
                 if (currentIndex != -1 && currentItem) {
-                    currentItem.showDelegateToolTip(false, true)
+                    currentItem?.showDelegateToolTip(false, true)
                 }
 
 
@@ -408,7 +430,11 @@ FocusScope {
             onWheel: wheel => {
                 wheel.accepted = false // prevents scrollArea from breaking.
                 if (currentIndex != -1 && currentItem) {
-                    currentItem.showDelegateToolTip(false, true)
+                    currentItem?.showDelegateToolTip(false, true)
+                }
+                if (isFlowVertical) { // whole rows at a time, so that none is ever cut
+                    rowScroller.scroll(wheel)
+                    return
                 }
                 if (wheel.angleDelta.x == 0) {
                     if (wheel.angleDelta.y < 0) horizontalBar.increase()
