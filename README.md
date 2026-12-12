@@ -15,7 +15,9 @@ It is part of [One Man Nine Lives](https://github.com/one-man-nine-lives/one-man
 
 ## Install
 
-Download the `.plasmoid` file from the [latest release](https://github.com/one-man-nine-lives/treat-drawer/releases/latest), then:
+Get it from the [KDE Store](https://store.kde.org/p/2384121): in *Add or Manage Widgets*, choose *Get New Widgets* → *Download New Plasma Widgets* and search for "Treat Drawer".
+
+Or download the `.plasmoid` file from the [latest release](https://github.com/one-man-nine-lives/treat-drawer/releases/latest), then:
 
     kpackagetool6 -t Plasma/Applet -i treat-drawer-*.plasmoid
 
