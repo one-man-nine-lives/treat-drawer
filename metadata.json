@@ -1,0 +1,19 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            { "Name": "techonerd (Plasma 6 port)" },
+            { "Name": "Héctor Iglesias (heqro), original author", "Website": "https://github.com/heqro/stupid-simple-launcher" }
+        ],
+        "Category": "Application Launchers",
+        "Description": "Fullscreen dashboard with all your applications and session control",
+        "Icon": "start-here-kde",
+        "Id": "com.github.techonerd.stupidsimplelauncher",
+        "License": "GPL-2.0-or-later",
+        "Name": "Stupid Simple Launcher (Plasma 6)",
+        "Version": "2.0.0",
+        "Website": "https://github.com/techonerd/stupid-simple-launcher"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-Provides": ["org.kde.plasma.launchermenu"]
+}
