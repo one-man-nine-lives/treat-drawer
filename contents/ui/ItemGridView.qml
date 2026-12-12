@@ -320,6 +320,8 @@ FocusScope {
             property int lastX: -1
             property int lastY: -1
             property Item pressedItem: null
+            property bool menuOpenedByHolding: false
+            preventStealing: dragEnabled
 
             acceptedButtons: Qt.LeftButton | Qt.RightButton
 
@@ -363,6 +365,7 @@ FocusScope {
 
             onPressed: mouse => {
                 mouse.accepted = true;
+                menuOpenedByHolding = false;
 
                 updatePositionProperties(mouse.x, mouse.y);
                 pressX = mouse.x;
@@ -386,6 +389,11 @@ FocusScope {
             onReleased: mouse => {
                 mouse.accepted = true;
 
+                if (menuOpenedByHolding) { // the press was already handled
+                    menuOpenedByHolding = false;
+                    return;
+                }
+
                 if (gridView.currentItem && gridView.currentItem == pressedItem) {
                     if ("trigger" in gridView.model) {
                         gridView.model.trigger(pressedItem.itemIndex, "", null);
@@ -404,9 +412,18 @@ FocusScope {
             }
 
             onPressAndHold: mouse => {
-                if (!dragEnabled) {
+                if (mouse.button !== Qt.LeftButton) return;
+
+                // Holding is the touchscreen's right click. With a mouse, holding a favorite starts dragging it instead.
+                if (!dragEnabled || mouse.source !== Qt.MouseEventNotSynthesized) {
                     pressX = -1;
                     pressY = -1;
+                    pressedItem = null;
+                    if (gridView.currentItem && gridView.currentItem.hasActionList) {
+                        menuOpenedByHolding = true;
+                        const mapped = mapToItem(gridView.currentItem, mouse.x, mouse.y);
+                        gridView.currentItem.openActionMenu(mapped.x, mapped.y);
+                    }
                     return;
                 }
 

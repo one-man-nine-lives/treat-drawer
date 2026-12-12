@@ -39,7 +39,9 @@ Item {
     property int categoriesListCurrentIndex
     property int indexInCategoriesList
 
-    height: visible ? buttonHeight : 0
+    property bool shown: true // "visible" is also false while the whole menu is hidden
+    visible: shown
+    height: shown ? buttonHeight : 0
     width:  buttonWidth
 
     opacity: categoriesListCurrentIndex == indexInCategoriesList || mouseArea.containsMouse ? 1 : 0.4
@@ -61,6 +63,10 @@ Item {
         layoutDirection: showCategoriesOnTheRight ? Qt.RightToLeft : Qt.LeftToRight
 
         spacing: Kirigami.Units.mediumSpacing
+
+        // center the icon when it is alone
+        leftPadding: categoryTextId.visible ? 0 : Math.max(0, (width - categoryIconId.width) / 2)
+        rightPadding: leftPadding
 
         Kirigami.Icon {
             id: categoryIconId

@@ -41,7 +41,7 @@ Rectangle { // (CONCEPT) line under search field. This should be loaded on deman
 
     // Send visual info to the SearchBar so as to customize it
     function getPlaceHolderText() {
-        const text = writeSomething ? greetingText : "Howdy, " + kuser.loginName + "! Type to start searching..."
+        const text = writeSomething ? greetingText : i18n("Howdy, %1! Type to start searching…", kuser.loginName)
         return text
     }
 

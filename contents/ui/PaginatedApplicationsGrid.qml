@@ -53,10 +53,7 @@ Item {
         rootModel.pageSize = numberOfColumns * numberOfRows
         appsSwipeview.interactive = true
 
-        if(Plasmoid.configuration.startOnFavorites)
-            changeCategory(-1) // start on "Favorites" category
-        else
-            changeCategory(allAppsIndex)
+        changeCategory(root.startCategory)
         highlightItemAt(0,0) // preemptively focus first item
     }
 
@@ -113,6 +110,20 @@ Item {
         log(appsSwipeview.currentIndex)
     }
 
+    WheelHandler { // switch pages with the mouse wheel or the touchpad
+        property real travelled: 0
+        target: null
+        orientation: Qt.Vertical
+        acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
+        onWheel: event => {
+            travelled += Math.abs(event.angleDelta.y) >= Math.abs(event.angleDelta.x) ? event.angleDelta.y : event.angleDelta.x
+            if (Math.abs(travelled) < 120) return
+            if (travelled < 0) appsSwipeview.incrementCurrentIndex()
+            else appsSwipeview.decrementCurrentIndex()
+            travelled = 0
+        }
+    }
+
     SwipeView {
 
         id: appsSwipeview
@@ -134,6 +145,7 @@ Item {
             ItemGridView {
 
                 id: appsGridPage
+                dragEnabled: root.currentCategory === -1 && !root.searching // favorites can be reordered
                 cellWidth:  applicationButtonWidth
                 cellHeight: applicationButtonHeight
 

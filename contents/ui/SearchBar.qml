@@ -30,7 +30,7 @@ Basic.TextField { //searchbar
 
     font.pointSize: Kirigami.Theme.defaultFont.pointSize * 2
 
-    placeholderText: (designChooser.active && designChooser.status == Loader.Ready) ? designChooser.item.getPlaceHolderText() : (writeSomething ? greetingText : "Howdy, " + kuser.loginName + "! Type to start searching...")
+    placeholderText: (designChooser.active && designChooser.status == Loader.Ready) ? designChooser.item.getPlaceHolderText() : (writeSomething ? greetingText : i18n("Howdy, %1! Type to start searching…", kuser.loginName))
 
     horizontalAlignment: (designChooser.active && designChooser.status == Loader.Ready) ? designChooser.item.getHorizontalAlignment() : TextInput.AlignHCenter
 

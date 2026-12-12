@@ -40,7 +40,7 @@ KCM.SimpleKCM {
 
     property alias cfg_clickToToggle: clickToToggle.checked
 
-    property alias cfg_startOnFavorites: startOnFavorites.checked
+    property alias cfg_startCategory: startCategory.currentIndex
 
     property alias cfg_paginateGrid: paginateGrid.checked
 
@@ -155,10 +155,13 @@ KCM.SimpleKCM {
         RowLayout {
             Layout.fillWidth: true
 
-            CheckBox {
+            Label {
                 Layout.leftMargin: Kirigami.Units.smallSpacing
-                id: startOnFavorites
-                text: i18n("Start the menu on the \"Favorites\" category")
+                text: i18n("Start the menu on:")
+            }
+            ComboBox {
+                id: startCategory
+                model: [i18n("All Applications"), i18n("Favorites"), i18n("Recent Files"), i18n("Recent Applications")]
             }
         }
 

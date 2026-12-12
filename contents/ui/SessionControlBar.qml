@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
+import org.kde.plasma.plasmoid
 import org.kde.plasma.private.sessions as Sessions
 
 RowLayout {
@@ -13,7 +14,7 @@ RowLayout {
     }
 
     SessionButton { // Shutdown Button
-        actionName: i18nd("plasma_lookandfeel_org.kde.lookandfeel", "Shut Down")
+        actionName: i18nd("libkicker", "Shut Down")
         iconUrl: "system-shutdown"
         showButtonTooltip: showButtonTooltips
         visible: session.canShutdown
@@ -21,7 +22,7 @@ RowLayout {
     }
 
     SessionButton { // Restart Button
-        actionName: i18nd("plasma_lookandfeel_org.kde.lookandfeel", "Restart")
+        actionName: i18nd("libkicker", "Restart")
         iconUrl: "system-reboot"
         showButtonTooltip: showButtonTooltips
         visible: session.canReboot
@@ -29,7 +30,7 @@ RowLayout {
     }
 
     SessionButton { // Logout Button
-        actionName: i18nd("plasma_lookandfeel_org.kde.lookandfeel", "Log Out")
+        actionName: i18nd("libkicker", "Log Out")
         iconUrl: "system-log-out"
         showButtonTooltip: showButtonTooltips
         visible: session.canLogout
@@ -37,10 +38,17 @@ RowLayout {
     }
 
     SessionButton { // Lock Screen Button
-        actionName: i18n("Lock Screen")
+        actionName: i18nd("libkicker", "Lock")
         iconUrl: "system-lock-screen"
         showButtonTooltip: showButtonTooltips
         visible: session.canLock
         onTriggered: session.lock()
+    }
+
+    SessionButton { // Close Button: just hides the menu
+        actionName: i18n("Close Menu")
+        iconUrl: "window-close"
+        showButtonTooltip: showButtonTooltips
+        visible: Plasmoid.configuration.showCloseButton
     }
 }

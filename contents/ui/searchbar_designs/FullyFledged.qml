@@ -48,7 +48,7 @@ Item { // (CONCEPT) Fully-fledged Gnome-like design.
 
     // Send visual info to the SearchBar so as to customize it
     function getPlaceHolderText() {
-        return writeSomething ? greetingText : "Howdy, " + kuser.loginName + "! Type to start searching..."
+        return writeSomething ? greetingText : i18n("Howdy, %1! Type to start searching…", kuser.loginName)
     }
 
     function getHorizontalAlignment() {

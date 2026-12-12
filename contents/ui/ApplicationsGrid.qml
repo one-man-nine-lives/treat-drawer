@@ -8,11 +8,7 @@ Item {
 
     function resetAppsGrid() {
         rootModel.pageSize = -1
-        if (startOnFavorites) {
-            appsGrid.model = rootModel.modelForRow(allAppsIndex).modelForRow(0)
-        } else {
-            appsGrid.model = rootModel.modelForRow(allAppsIndex).modelForRow(1)
-        }
+        changeCategory(root.startCategory)
         appsGrid.focus = true
         highlightItemAt(0,0)
     }
@@ -71,6 +67,7 @@ Item {
 
         id: appsGrid
         anchors.fill: parent
+        dragEnabled: root.currentCategory === -1 && !root.searching // favorites can be reordered
 
         cellWidth:  applicationButtonWidth
         cellHeight: applicationButtonHeight

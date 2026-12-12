@@ -11,13 +11,14 @@ Rectangle { // (CONCEPT) Inspired on https://material.io/components/text-fields
     height: parentHeight
     color: Qt.rgba(Kirigami.Theme.backgroundColor.r,Kirigami.Theme.backgroundColor.g,Kirigami.Theme.backgroundColor.b,searchBarOpacity)
 
+    readonly property color lineColor: isSearchBarFocused ? Kirigami.Theme.focusColor : Kirigami.Theme.highlightColor
     readonly property real linesWidth: Math.floor(Kirigami.Units.smallSpacing / 2)
 
     width: t_metrics.width + Math.ceil(1.25 * Kirigami.Units.largeSpacing)
 
     TextMetrics { // this elements allows us to read the width of the user's input text
         id: t_metrics
-        text: writeSomething ? greetingText : "Howdy, " + kuser.loginName + "! Type to start searching..."
+        text: writeSomething ? greetingText : i18n("Howdy, %1! Type to start searching…", kuser.loginName)
         font.pointSize: Kirigami.Theme.defaultFont.pointSize * 2 // account for the arbitrary font size chosen in the parent object.
     }
 
@@ -25,6 +26,7 @@ Rectangle { // (CONCEPT) Inspired on https://material.io/components/text-fields
 
     Rectangle { // South line
         id: southLine
+        color: lineColor
         height: linesWidth
         width: parent.width
 
@@ -33,6 +35,7 @@ Rectangle { // (CONCEPT) Inspired on https://material.io/components/text-fields
 
     Rectangle { // West line
         id: westLine
+        color: lineColor
         height: parent.height
         width: linesWidth
 
@@ -41,6 +44,7 @@ Rectangle { // (CONCEPT) Inspired on https://material.io/components/text-fields
 
     Rectangle { // East line
         id: eastLine
+        color: lineColor
         height: parent.height
         width: linesWidth
 
@@ -49,6 +53,7 @@ Rectangle { // (CONCEPT) Inspired on https://material.io/components/text-fields
 
     Rectangle {
         id: northLeftLine
+        color: lineColor
         height: linesWidth
         width: Kirigami.Units.largeSpacing
 
@@ -60,6 +65,7 @@ Rectangle { // (CONCEPT) Inspired on https://material.io/components/text-fields
 
     Rectangle { // North line (right side)
         id: northRightLine
+        color: lineColor
         height: linesWidth
         width: isSearchBarFocused ? parent.width - (upperSideMetrics.width * 1.085 + northLeftLine.width) : parent.width
 
@@ -73,7 +79,7 @@ Rectangle { // (CONCEPT) Inspired on https://material.io/components/text-fields
 
     PlasmaComponents.Label {
         id: textOnFocus
-        text: writeSomething ? greetingText : "Howdy, " + kuser.loginName + "! Type to start searching..."
+        text: writeSomething ? greetingText : i18n("Howdy, %1! Type to start searching…", kuser.loginName)
 
         font.pointSize: isSearchBarFocused ? Kirigami.Theme.defaultFont.pointSize : Kirigami.Theme.defaultFont.pointSize * 2 // account for the arbitrary font size chosen in the parent object.
         anchors.leftMargin: upperSideMetrics.width * 0.0275
@@ -113,26 +119,8 @@ Rectangle { // (CONCEPT) Inspired on https://material.io/components/text-fields
 
     TextMetrics {
         id: upperSideMetrics
-        text: writeSomething ? greetingText : "Howdy, " + kuser.loginName + "! Type to start searching..."
+        text: writeSomething ? greetingText : i18n("Howdy, %1! Type to start searching…", kuser.loginName)
         font.pointSize: Kirigami.Theme.defaultFont.pointSize
-    }
-
-    Connections {
-
-        target: parent
-
-        function onIsSearchBarFocusedChanged() { // this function avoids to have 5 bindings for just swapping a color
-
-            const color = isSearchBarFocused ? Qt.rgba(Kirigami.Theme.focusColor.r,Kirigami.Theme.focusColor.g,Kirigami.Theme.focusColor.b, 1) : Qt.rgba(Kirigami.Theme.highlightColor.r,Kirigami.Theme.highlightColor.g,Kirigami.Theme.highlightColor.b, 1)
-
-            northLeftLine.color  = color
-            northRightLine.color = color
-            westLine.color       = color
-            eastLine.color       = color
-            southLine.color      = color
-        }
-
-        Component.onCompleted: onIsSearchBarFocusedChanged()
     }
 
     KCoreAddons.KUser { // this is needed for the greeting message (saying hello whatever the user name is)

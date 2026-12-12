@@ -66,11 +66,9 @@ ScrollView { // dedicated to storing the categories list
                 object.changeCategoryRequested.connect(changeCategory)
             }
 
-            function changeCategory(indexInRootModel, indexInCategoriesList) {
+            function changeCategory(key) {
                 searchField.unfocus()
-                appsGridLoader.item.changeCategory(indexInRootModel)
-                appsGridLoader.item.highlightItemAt(0, 0)
-                categoriesList.currentIndex = indexInCategoriesList
+                root.selectCategory(key)
             }
 
             function addMetaCategoriesToModel() { // sui generis append function to add hard-coded categories (Favorites, Recent Docs, Recent Apps)
@@ -99,6 +97,20 @@ ScrollView { // dedicated to storing the categories list
                 categoriesList.positionViewAtIndex(step, ListView.Visible)
             }
             categoriesList.positionViewAtBeginning()
+            categoriesList.highlightCurrentCategory()
+        }
+
+        function highlightCurrentCategory() {
+            currentIndex = -1
+            for (let i = 0; i < categoriesModel.count; i++) {
+                const button = categoriesModel.get(i)
+                if (button.shown && button.appsGridModelKey === root.currentCategory) currentIndex = i
+            }
+        }
+
+        Connections {
+            target: root
+            function onCurrentCategoryChanged() { categoriesList.highlightCurrentCategory() }
         }
 
     }
@@ -107,8 +119,15 @@ ScrollView { // dedicated to storing the categories list
         categoriesList.updateCategories()
     }
 
-    function setCurrentIndex(index) {
-        categoriesList.currentIndex = index
+    function stepCategory(step) { // move to the next (1) or previous (-1) category shown in the sidebar
+        for (let i = categoriesList.currentIndex + step; i >= 0 && i < categoriesModel.count; i += step) {
+            const button = categoriesModel.get(i)
+            if (button.shown) {
+                searchField.unfocus()
+                root.selectCategory(button.appsGridModelKey)
+                return
+            }
+        }
     }
 
     function positionViewAtBeginning() {

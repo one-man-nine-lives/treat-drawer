@@ -77,7 +77,7 @@ Item {
                     return categoriesList.currentIndex
                 }),
             indexInCategoriesList: categoriesModel.count,
-            visible: Qt.binding(
+            shown: Qt.binding(
                 function() {
                     switch(appsGridModelKey) {
                         case -1: return Plasmoid.configuration.showFavoritesCategory // Favorites are hard-tagged as index -1

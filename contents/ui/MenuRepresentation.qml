@@ -62,9 +62,10 @@ Kicker.DashboardWindow {
 
     property bool showCategoriesOnTheRight: Plasmoid.configuration.showCategoriesOnTheRight
 
-    // boolean value to know whether or not the user wants the menu to drop the user right into the favorites section instead of the "All applications" section on startup.
-    property bool startOnFavorites: Plasmoid.configuration.startOnFavorites
-    property int favoritesCategoryIndex: 1
+    // Categories are identified by a key: -1 favorites, -2 recent files, -3 recent applications, anything else is a row of rootModel
+    readonly property int allAppsKey: rootModel.showRecentApps + rootModel.showRecentDocs
+    readonly property int startCategory: [allAppsKey, -1, -2, -3][Plasmoid.configuration.startCategory] ?? allAppsKey
+    property int currentCategory: allAppsKey // the category shown in the grid and highlighted in the sidebar
 
     property bool customizeCategoriesSidebarSize: Plasmoid.configuration.customizeCategoriesButtonSize
     property int categoriesSidebarWidth: Plasmoid.configuration.categoriesButtonWidth
@@ -80,9 +81,7 @@ Kicker.DashboardWindow {
 
         if (searchField.isSearchBarFocused) { // unfocus when escape key is pressed
             searchField.unfocus()
-            appsGridLoader.item.changeCategory(appsGridLoader.allAppsIndex)
-            appsGridLoader.item.highlightItemAt(0, 0)
-            getCategoriesList()?.setCurrentIndex(0)
+            selectCategory(startCategory)
         } else {
             root.toggle()
         }
@@ -113,33 +112,29 @@ Kicker.DashboardWindow {
         }
     }
 
-    onStartOnFavoritesChanged: {
-        reset("startOnFavorites changed: " + startOnFavorites)
-    }
+    onStartCategoryChanged: reset("startCategory changed: " + startCategory)
 
     function reset(reason) { // return everything to the last known state
         log("Resetting... "+reason)
 
-        if (favoritesLoader.active && favoritesLoader.state == Loader.Ready)
+        if (favoritesLoader.item)
             favoritesLoader.item.currentIndex = -1 // don't highlight current item on the favorites grid
-        if (appsGridLoader.state == Loader.Ready)
-            appsGridLoader.item.resetAppsGrid()
 
-        if (Plasmoid.configuration.showFavoritesCategory && showCategories && getCategoriesList().item)
-            getCategoriesList().positionViewAtBeginning()
+        currentCategory = startCategory
+        getCategoriesList()?.positionViewAtBeginning()
+    }
 
-        if (startOnFavorites) {
-            if (showCategories) {
-                if (Plasmoid.configuration.showFavoritesCategory)
-                    getCategoriesList().setCurrentIndex(favoritesCategoryIndex) // highlight "Favorites" category
-                else
-                    getCategoriesList().setCurrentIndex(-1)
-            }
-        } else {
-            if (showCategories) {
-                getCategoriesList().setCurrentIndex(0) // highlight first category on the list (always will be "All applications")
-            }
-        }
+    function selectCategory(key) {
+        currentCategory = key
+        appsGridLoader.item.changeCategory(key)
+        appsGridLoader.item.highlightItemAt(0, 0)
+    }
+
+    function reloadCategory() { // the models behind the grid are replaced when rootModel refreshes (screen rotated, application installed or hidden...)
+        if (!appsGridLoader.item || searching) return
+        if (currentCategory > allAppsKey && !rootModel.modelForRow(currentCategory))
+            currentCategory = startCategory
+        appsGridLoader.item.changeCategory(currentCategory)
     }
 
     mainItem:
@@ -154,6 +149,16 @@ Kicker.DashboardWindow {
             acceptedButtons: Qt.LeftButton | Qt.RightButton
             LayoutMirroring.enabled: Qt.application.layoutDirection == Qt.RightToLeft
             LayoutMirroring.childrenInherit: true
+
+            Shortcut {
+                sequences: ["Ctrl+Down", "Ctrl+PgDown"]
+                onActivated: getCategoriesList()?.stepCategory(1)
+            }
+
+            Shortcut {
+                sequences: ["Ctrl+Up", "Ctrl+PgUp"]
+                onActivated: getCategoriesList()?.stepCategory(-1)
+            }
 
             ScaleAnimator{
                 id: animationSearch
@@ -266,8 +271,7 @@ Kicker.DashboardWindow {
 
                         id: appsGridLoader
 
-                        readonly property int allAppsIndex: rootModel.showRecentApps + rootModel.showRecentDocs
-                        readonly property int startCategoryIndex: Plasmoid.configuration.startOnFavorites ? -1 : allAppsIndex
+                        readonly property int allAppsIndex: root.allAppsKey
                         readonly property int availableHeight: parent.height - pageIndicatorLoader.usedHeight - favoritesLoader.usedHeight
 
                         height: Plasmoid.configuration.paginateGrid ? applicationButtonHeight * Math.floor(availableHeight / applicationButtonHeight) : availableHeight
@@ -296,7 +300,6 @@ Kicker.DashboardWindow {
                             enabled: false
                             function onHiddenAppsChanged() {
                                 rootModel.refresh()
-                                appsGridLoader.item.resetAppsGrid()
                             }
                         }
 
@@ -416,10 +419,7 @@ Kicker.DashboardWindow {
     Component.onCompleted: {
         // Dummy query to preload runner model
         log('MenuRepresentation.qml onCompleted')
-        kicker.reset.connect(function resetBecauseOfKicker() {
-            if (appsGridLoader.state == Loader.Ready) {reset("Kicker reset")}
-            else log("Won't reset (Component is loading and will reset once it is done loading)")
-        });
+        kicker.reset.connect(reloadCategory)
         hiddenAppsListener.enabled = true // reduce first launch penalty by explicitly enabling the signal listener once the menu is finished loading
 
     }

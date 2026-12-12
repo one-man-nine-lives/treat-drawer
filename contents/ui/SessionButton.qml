@@ -1,7 +1,7 @@
 import QtQuick
-import org.kde.kirigami as Kirigami
 import org.kde.plasma.components as PlasmaComponents
 import org.kde.plasma.core as PlasmaCore
+import org.kde.plasma.plasmoid
 
 PlasmaComponents.Button {
 
@@ -13,8 +13,8 @@ PlasmaComponents.Button {
 
     flat: true
     icon.name: iconUrl
-    icon.height: Kirigami.Units.iconSizes.large
-    icon.width: Kirigami.Units.iconSizes.large
+    icon.height: Plasmoid.configuration.sessionButtonSize
+    icon.width: Plasmoid.configuration.sessionButtonSize
     Accessible.name: actionName
 
     PlasmaCore.ToolTipArea {
