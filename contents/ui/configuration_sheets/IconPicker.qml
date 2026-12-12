@@ -46,7 +46,7 @@ Button {
         anchors.centerIn: parent
         width: Kirigami.Units.iconSizes.medium
         height: width
-        source: iconButton.currentIcon
+        source: iconButton.currentIcon === "treat-drawer" ? Qt.resolvedUrl("../../icons/treat-drawer.svg") : iconButton.currentIcon
     }
 
     onClicked: iconMenu.open()

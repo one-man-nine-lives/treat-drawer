@@ -1,56 +1,46 @@
-# Stupid Simple Launcher
+<img src="previews/logo.png" width="128" alt="A white cat peeking out of an open drawer">
 
-- [Stupid Simple Launcher](#stupid-simple-launcher)
-  * [Installation](#installation)
-- [Features](#features)
-  * [Applications grid](#applications-grid)
-  * [Search bar](#search-bar)
-  * [Categories sidebar](#categories-sidebar)
-  * [Session control bar](#session-control-bar)
-- [Gallery](#gallery)
+# Treat Drawer
 
-![alt text](./previews/AllApplicationsBackground.png)
+A fullscreen launcher with your applications, search, favorites, categories and session buttons.
 
-Simple launcher for your applications as well as session management (logout, lock, shutdown, reboot), search and favorite applications support. Under heavy development.
+Treat Drawer is a Plasma 6 fork of [Stupid Simple Launcher](https://github.com/heqro/stupid-simple-launcher) 1.9.4 by Héctor Iglesias (heqro), who designed and wrote the original for Plasma 5. It also fixes many of the issues reported there, and is maintained separately from the original.
 
-Find much more & discuss at the website [you can easily download it from](https://store.kde.org/p/1584342).
+It is part of [One Man Nine Lives](https://github.com/one-man-nine-lives/one-man-nine-lives), a Plasma 6 suite where every name is half human, half cat: the drawer that has everything in it, and the one that gets a cat running.
 
-## Installation
+![All applications](previews/all-applications.png)
+![Pages, favorites and the Material search bar](previews/pages.png)
 
-*Note*: you shouldn't really be using this install method, and should be using `ocs-url` instead.
+## Install
 
-Anyway, extract the folder, and just
+Download the `.plasmoid` file, then:
 
-`kpackagetool5 -t Plasma/Applet --install stupidsimplelauncher`
+    kpackagetool6 -t Plasma/Applet -i treat-drawer-*.plasmoid
 
-to add it to your system.
+Add it to a panel with *Add or Manage Widgets*. To replace your current launcher, right-click that launcher and choose *Show Alternatives*.
 
-# Features
+It needs Plasma 6 and was tested on Plasma 6.7, on both X11 and Wayland.
 
-The menu is made up of four different modules: an applications grid, a search bar, a categories sidebar and a session control bar. Note these two last elements may be completely hidden if you wish to.
+## Keys
 
-## Applications grid
+| Key | Action |
+| --- | --- |
+| Type anything | Search |
+| Enter | Open the selected result |
+| Arrows | Move through the grid |
+| Ctrl+Down / Ctrl+Up | Next / previous category |
+| Esc | Clear the search, then close |
 
-* Fine tune your applications grid by hiding and unhiding them, as well as marking them as favorites and showing them in a separate grid!
+## Translating
 
-## Search bar
+Copy `translate/template.pot` to `translate/<language>.po`, translate it, and run `./package.sh`.
 
-* Get a hand on the looks of the menu by choosing a Gnome-like design, a minimalistic design or something in between.
-* Responsive search engine by making use of what KDE has to offer.
-* More search bar designs to come! Be sure to chime in at [this thread if you have any ideas to share with me](https://github.com/heqro/stupid-simple-launcher/issues/3)!
+See [CHANGELOG.md](CHANGELOG.md) for what changed since 1.9.4.
 
-## Categories sidebar
+## License
 
-* Get an edge on the looks of your menu by choosing the design (icons only, icons+text, text only) of it, as well as fully customizing its size without fear of things breaking up!
-* Categories management: for those who want to have a separate category for their Favorites/Recent apps/Recent files.
+GPL-2.0-or-later, like the original. Parts come from KDE's Kicker by Eike Hein and from Redshift Control by Martin Kotelnik.
 
-## Session control bar
+The icon is © 2026 techonerd, CC BY-SA 4.0, and is drawn by `tools/icon.py`.
 
-* Manage your current session: shutdown, restart, lock screen and logging out are possible as it is now.
-* More options to come as they get proposed by *you* according to what you need!
-
-# Gallery
-
-![alt text](./previews/DarkAllCategoriesRight.png)
-![alt text](./previews/LightAllCategoriesRight.png)
-![alt text](./previews/NoCategoriesSidebar.png)
+Made with love and purr

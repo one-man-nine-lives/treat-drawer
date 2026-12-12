@@ -2,17 +2,17 @@
     "KPackageStructure": "Plasma/Applet",
     "KPlugin": {
         "Authors": [
-            { "Name": "techonerd (Plasma 6 port)" },
+            { "Name": "techonerd" },
             { "Name": "Héctor Iglesias (heqro), original author", "Website": "https://github.com/heqro/stupid-simple-launcher" }
         ],
         "Category": "Application Launchers",
-        "Description": "Fullscreen dashboard with all your applications and session control",
+        "Description": "Fullscreen launcher with search, favorites, categories and session buttons. A Plasma 6 fork of Stupid Simple Launcher by heqro.",
         "Icon": "start-here-kde",
-        "Id": "com.github.techonerd.stupidsimplelauncher",
+        "Id": "com.github.techonerd.treatdrawer",
         "License": "GPL-2.0-or-later",
-        "Name": "Stupid Simple Launcher (Plasma 6)",
+        "Name": "Treat Drawer",
         "Version": "2.0.0",
-        "Website": "https://github.com/techonerd/stupid-simple-launcher"
+        "Website": "https://github.com/one-man-nine-lives/treat-drawer"
     },
     "X-Plasma-API-Minimum-Version": "6.0",
     "X-Plasma-Provides": ["org.kde.plasma.launchermenu"]

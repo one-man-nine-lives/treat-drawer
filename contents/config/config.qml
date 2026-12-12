@@ -29,7 +29,7 @@ ConfigModel {
     }
 
     ConfigCategory {
-        name: i18n("App entries design")
+        name: i18n("App entries")
         icon: "start-here-kde"
         source: "configuration_sheets/ConfigApplication.qml"
     }
@@ -41,25 +41,25 @@ ConfigModel {
     }
 
     ConfigCategory {
-        name: i18n("Searchbar")
+        name: i18n("Search bar")
         icon: "search"
         source: "configuration_sheets/ConfigSearchBar.qml"
     }
 
     ConfigCategory {
-        name: i18n("Session control bar")
+        name: i18n("Session bar")
         icon: "preferences-system-login"
         source: "configuration_sheets/ConfigSessionControl.qml"
     }
 
     ConfigCategory {
-        name: i18n("Background, opacity, blur")
+        name: i18n("Background")
         icon: "preferences-desktop-wallpaper"
         source: "configuration_sheets/ConfigBackground.qml"
     }
 
     ConfigCategory {
-        name: i18n("Hidden apps management")
+        name: i18n("Hidden apps")
         icon: "applications-all"
         source: "configuration_sheets/ConfigHiddenApps.qml"
     }

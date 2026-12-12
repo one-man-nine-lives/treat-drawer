@@ -1,0 +1,345 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the treatdrawer package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: treatdrawer\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-12 15:57+0530\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: contents/code/tools.js:55 contents/code/tools.js:154
+msgid "Remove from Favorites"
+msgstr ""
+
+#: contents/code/tools.js:59 contents/code/tools.js:158
+msgid "Add to Favorites"
+msgstr ""
+
+#: contents/code/tools.js:81
+msgid "On All Activities"
+msgstr ""
+
+#: contents/code/tools.js:131
+msgid "On The Current Activity"
+msgstr ""
+
+#: contents/code/tools.js:145
+msgid "Show In Favorites"
+msgstr ""
+
+#: contents/config/config.qml:26
+msgid "General"
+msgstr ""
+
+#: contents/config/config.qml:32
+msgid "App entries"
+msgstr ""
+
+#: contents/config/config.qml:38
+msgid "Categories sidebar"
+msgstr ""
+
+#: contents/config/config.qml:44
+msgid "Search bar"
+msgstr ""
+
+#: contents/config/config.qml:50
+msgid "Session bar"
+msgstr ""
+
+#: contents/config/config.qml:56
+msgid "Background"
+msgstr ""
+
+#: contents/config/config.qml:62
+msgid "Hidden apps"
+msgstr ""
+
+#: contents/ui/CategoriesList.qml:64
+#: contents/ui/configuration_sheets/ConfigGeneral.qml:164
+msgid "Favorites"
+msgstr ""
+
+#: contents/ui/configuration_sheets/ConfigApplication.qml:115
+msgid "Number of lines in labels"
+msgstr ""
+
+#: contents/ui/configuration_sheets/ConfigApplication.qml:128
+msgid "Show tooltips when hovering on an application"
+msgstr ""
+
+#: contents/ui/configuration_sheets/ConfigBackground.qml:39
+msgid "Background image"
+msgstr ""
+
+#: contents/ui/configuration_sheets/ConfigBackground.qml:50
+msgid "Image background:"
+msgstr ""
+
+#: contents/ui/configuration_sheets/ConfigBackground.qml:62
+#: contents/ui/configuration_sheets/ConfigBackground.qml:63
+msgid "Select image"
+msgstr ""
+
+#: contents/ui/configuration_sheets/ConfigBackground.qml:73
+msgid "Pick an image file"
+msgstr ""
+
+#: contents/ui/configuration_sheets/ConfigBackground.qml:83
+msgid "Opacity"
+msgstr ""
+
+#: contents/ui/configuration_sheets/ConfigBackground.qml:91
+msgid "Add background to your applications' labels"
+msgstr ""
+
+#: contents/ui/configuration_sheets/ConfigBackground.qml:115
+msgid "Add background to your categories sidebar"
+msgstr ""
+
+#: contents/ui/configuration_sheets/ConfigBackground.qml:136
+msgid "Add background to applications grid and favorites grid"
+msgstr ""
+
+#: contents/ui/configuration_sheets/ConfigBackground.qml:155
+msgid "Add background to the session control bar"
+msgstr ""
+
+#: contents/ui/configuration_sheets/ConfigBackground.qml:177
+msgid "Blur"
+msgstr ""
+
+#: contents/ui/configuration_sheets/ConfigCategory.qml:37
+msgid "Show the categories sidebar"
+msgstr ""
+
+#: contents/ui/configuration_sheets/ConfigCategory.qml:41
+msgid "Appearance"
+msgstr ""
+
+#: contents/ui/configuration_sheets/ConfigCategory.qml:48
+msgid "Show the categories sidebar at the right side of the menu"
+msgstr ""
+
+#: contents/ui/configuration_sheets/ConfigCategory.qml:58
+msgid "Show categories' names only"
+msgstr ""
+
+#: contents/ui/configuration_sheets/ConfigCategory.qml:63
+msgid "Show categories' icons only"
+msgstr ""
+
+#: contents/ui/configuration_sheets/ConfigCategory.qml:68
+msgid "Show categories' icons and names"
+msgstr ""
+
+#: contents/ui/configuration_sheets/ConfigCategory.qml:79
+msgid "Customize categories' font size"
+msgstr ""
+
+#: contents/ui/configuration_sheets/ConfigCategory.qml:93
+msgid "Customize categories' size"
+msgstr ""
+
+#: contents/ui/configuration_sheets/ConfigCategory.qml:193
+#: contents/ui/configuration_sheets/ConfigGeneral.qml:137
+#: contents/ui/configuration_sheets/ConfigSessionControl.qml:18
+msgid "Behavior"
+msgstr ""
+
+#: contents/ui/configuration_sheets/ConfigCategory.qml:200
+msgid "Show tooltip on hover"
+msgstr ""
+
+#: contents/ui/configuration_sheets/ConfigCategory.qml:204
+msgid "Extra categories"
+msgstr ""
+
+#: contents/ui/configuration_sheets/ConfigCategory.qml:213
+msgid "Show Favorites"
+msgstr ""
+
+#: contents/ui/configuration_sheets/ConfigCategory.qml:218
+msgid "Show Recent Files"
+msgstr ""
+
+#: contents/ui/configuration_sheets/ConfigCategory.qml:223
+msgid "Show Recent Applications"
+msgstr ""
+
+#: contents/ui/configuration_sheets/ConfigGeneral.qml:51
+msgid "Icons"
+msgstr ""
+
+#: contents/ui/configuration_sheets/ConfigGeneral.qml:58
+msgid "Icon:"
+msgstr ""
+
+#: contents/ui/configuration_sheets/ConfigGeneral.qml:73
+msgid "Show favorite applications"
+msgstr ""
+
+#: contents/ui/configuration_sheets/ConfigGeneral.qml:81
+msgid "Size of favorite icons"
+msgstr ""
+
+#: contents/ui/configuration_sheets/ConfigGeneral.qml:96
+msgid "Write a greeting text"
+msgstr ""
+
+#: contents/ui/configuration_sheets/ConfigGeneral.qml:108
+msgid "Paginate the applications grid"
+msgstr ""
+
+#: contents/ui/configuration_sheets/ConfigGeneral.qml:117
+msgid "Select the menu's opacity"
+msgstr ""
+
+#: contents/ui/configuration_sheets/ConfigGeneral.qml:147
+msgid "Hide the menu by clicking in an empty region"
+msgstr ""
+
+#: contents/ui/configuration_sheets/ConfigGeneral.qml:152
+msgid "Startup"
+msgstr ""
+
+#: contents/ui/configuration_sheets/ConfigGeneral.qml:160
+msgid "Start the menu on:"
+msgstr ""
+
+#: contents/ui/configuration_sheets/ConfigGeneral.qml:164
+msgid "All Applications"
+msgstr ""
+
+#: contents/ui/configuration_sheets/ConfigGeneral.qml:164
+msgid "Recent Files"
+msgstr ""
+
+#: contents/ui/configuration_sheets/ConfigGeneral.qml:164
+msgid "Recent Applications"
+msgstr ""
+
+#: contents/ui/configuration_sheets/ConfigHiddenApps.qml:49
+msgid ""
+"Hide some applications at the dashboard to manage them from this module."
+msgstr ""
+
+#: contents/ui/configuration_sheets/ConfigHiddenApps.qml:57
+msgid ""
+"Module not available. Please delete the hidden applications list to manage "
+"the apps you hide from now on."
+msgstr ""
+
+#: contents/ui/configuration_sheets/ConfigHiddenApps.qml:61
+#: contents/ui/configuration_sheets/ConfigHiddenApps.qml:250
+msgid "Clear hidden apps list"
+msgstr ""
+
+#: contents/ui/configuration_sheets/ConfigHiddenApps.qml:161
+msgid "Confirm"
+msgstr ""
+
+#: contents/ui/configuration_sheets/ConfigHiddenApps.qml:198
+msgid "Cancel"
+msgstr ""
+
+#: contents/ui/configuration_sheets/ConfigHiddenApps.qml:212
+msgid "Restore"
+msgstr ""
+
+#: contents/ui/configuration_sheets/ConfigSearchBar.qml:20
+msgid "Choose a design"
+msgstr ""
+
+#: contents/ui/configuration_sheets/ConfigSearchBar.qml:31
+msgid "No design"
+msgstr ""
+
+#: contents/ui/configuration_sheets/ConfigSearchBar.qml:42
+msgid "Underlining"
+msgstr ""
+
+#: contents/ui/configuration_sheets/ConfigSearchBar.qml:53
+msgid "Fully-fledged"
+msgstr ""
+
+#: contents/ui/configuration_sheets/ConfigSearchBar.qml:63
+msgid "Material"
+msgstr ""
+
+#: contents/ui/configuration_sheets/ConfigSearchBar.qml:73
+msgid "Modern comfy"
+msgstr ""
+
+#: contents/ui/configuration_sheets/ConfigSearchBar.qml:91
+msgid "Testing ground"
+msgstr ""
+
+#: contents/ui/configuration_sheets/ConfigSearchBar.qml:107
+msgid "Restore search bar"
+msgstr ""
+
+#: contents/ui/configuration_sheets/ConfigSearchBar.qml:119
+msgid "Configure the design"
+msgstr ""
+
+#: contents/ui/configuration_sheets/ConfigSearchBar.qml:127
+msgid "Select the search bar's opacity"
+msgstr ""
+
+#: contents/ui/configuration_sheets/ConfigSessionControl.qml:23
+msgid "Show the session control bar"
+msgstr ""
+
+#: contents/ui/configuration_sheets/ConfigSessionControl.qml:29
+msgid "Show tooltips on each session control button"
+msgstr ""
+
+#: contents/ui/configuration_sheets/ConfigSessionControl.qml:35
+msgid "Show a button to close the menu"
+msgstr ""
+
+#: contents/ui/configuration_sheets/ConfigSessionControl.qml:40
+msgid "Size of the icons"
+msgstr ""
+
+#: contents/ui/configuration_sheets/IconPicker.qml:36
+msgid "Icon"
+msgstr ""
+
+#: contents/ui/configuration_sheets/IconPicker.qml:59
+msgctxt "@item:inmenu Open icon chooser dialog"
+msgid "Choose…"
+msgstr ""
+
+#: contents/ui/configuration_sheets/IconPicker.qml:64
+msgctxt "@item:inmenu Reset icon to default"
+msgid "Clear Icon"
+msgstr ""
+
+#: contents/ui/main.qml:45
+msgid "Edit Applications…"
+msgstr ""
+
+#: contents/ui/searchbar_designs/FullyFledged.qml:51
+#: contents/ui/searchbar_designs/MaterialOutlined.qml:21
+#: contents/ui/searchbar_designs/MaterialOutlined.qml:82
+#: contents/ui/searchbar_designs/MaterialOutlined.qml:122
+#: contents/ui/searchbar_designs/Underlining.qml:44
+#: contents/ui/SearchBar.qml:33
+msgid "Howdy, %1! Type to start searching…"
+msgstr ""
+
+#: contents/ui/SessionControlBar.qml:49
+msgid "Close Menu"
+msgstr ""

@@ -34,7 +34,12 @@ PlasmoidItem {
     compactRepresentation: null
     fullRepresentation: panelButton
 
-    Plasmoid.icon: Plasmoid.configuration.icon
+    // "treat-drawer" is the icon shipped with the widget; any other name comes from the icon theme
+    readonly property string launcherIcon: Plasmoid.configuration.icon === "treat-drawer"
+        ? decodeURIComponent(Qt.resolvedUrl("../icons/treat-drawer.svg").toString().replace("file://", ""))
+        : Plasmoid.configuration.icon
+
+    Plasmoid.icon: launcherIcon
     Plasmoid.contextualActions: [
         PlasmaCore.Action {
             text: i18n("Edit Applications…")

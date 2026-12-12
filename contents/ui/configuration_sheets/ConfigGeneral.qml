@@ -60,7 +60,7 @@ KCM.SimpleKCM {
 
             IconPicker {
                 currentIcon: cfg_icon
-                defaultIcon: "start-here-kde"
+                defaultIcon: "treat-drawer"
                 onIconPicked: iconName => cfg_icon = iconName
             }
         }

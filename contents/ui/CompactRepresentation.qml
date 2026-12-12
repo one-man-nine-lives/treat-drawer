@@ -72,7 +72,7 @@ Item {
         readonly property double aspectRatio: (vertical ? implicitHeight / implicitWidth
             : implicitWidth / implicitHeight)
 
-        source: useCustomButtonImage ? Plasmoid.configuration.customButtonImage : Plasmoid.configuration.icon
+        source: useCustomButtonImage ? Plasmoid.configuration.customButtonImage : kicker.launcherIcon
 
         active: mouseArea.containsMouse
 
